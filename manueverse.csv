@@ -1,0 +1,3 @@
+event_id,satellite_id,burn_t_seconds,dv_m_s,direction,new_miss_km,status
+1,1,1450,0.05,PROGRADE,8.0,REJECTED
+1,1,1450,0.1,PROGRADE,35.0,ACCEPTED
