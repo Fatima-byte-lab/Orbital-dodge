@@ -1,0 +1,13 @@
+{
+"version": "2.0.0",
+"tasks": [
+{
+"label": "Build and run test",
+"type": "shell",
+"command": "./test.bat",
+"args": ["${fileBasenameNoExtension}"],
+"group": { "kind": "build", "isDefault": true },
+"problemMatcher": ["$gcc"]
+}
+]
+}
