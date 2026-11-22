@@ -1,8 +1,8 @@
-window_hours = 6
+window_hours = 24
 time_step_seconds = 30
 cell_size_km = 300
 miss_limit_km = 10
 uncertainty_km = 1
 red_limit = 0.0001
 yellow_limit = 0.00001
-lead_time_hours = 6
+lead_time_hours = 1

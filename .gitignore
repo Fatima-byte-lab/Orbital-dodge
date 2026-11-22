@@ -66,3 +66,8 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+data/active.tle
+data/debris_*.tle
+data/catalog_50.tle
+engine/*.exe
+output/*
