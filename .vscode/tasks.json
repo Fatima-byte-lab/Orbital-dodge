@@ -1,13 +1,33 @@
+// {
+// "version": "2.0.0",
+// "tasks": [
+// {
+// "label": "Build and run test",
+// "type": "shell",
+// "command": "./test.bat",
+// "args": ["${fileBasenameNoExtension}"],
+// "group": { "kind": "build", "isDefault": true },
+// "problemMatcher": ["$gcc"]
+// }
+// ]
+// }
 {
-"version": "2.0.0",
-"tasks": [
-{
-"label": "Build and run test",
-"type": "shell",
-"command": "./test.bat",
-"args": ["${fileBasenameNoExtension}"],
-"group": { "kind": "build", "isDefault": true },
-"problemMatcher": ["$gcc"]
-}
-]
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Orbital Dodge (real data)",
+      "type": "shell",
+      "command": ".\\build.bat",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Test current file",
+      "type": "shell",
+      "command": "./test.bat",
+      "args": ["${fileBasenameNoExtension}"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    }
+  ]
 }
