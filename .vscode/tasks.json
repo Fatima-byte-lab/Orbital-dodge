@@ -1,24 +1,25 @@
-// {
-// "version": "2.0.0",
-// "tasks": [
-// {
-// "label": "Build and run test",
-// "type": "shell",
-// "command": "./test.bat",
-// "args": ["${fileBasenameNoExtension}"],
-// "group": { "kind": "build", "isDefault": true },
-// "problemMatcher": ["$gcc"]
-// }
-// ]
-// }
 {
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Run Orbital Dodge (real data)",
+      "label": "1. Real data (full pipeline)",
       "type": "shell",
-      "command": ".\\build.bat",
-      "group": { "kind": "build", "isDefault": true },
+      "command": ".\\build.bat data\\catalog_real.tle",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "2. Sample data (burn search)",
+      "type": "shell",
+      "command": ".\\build.bat data\\sample_catalog.txt",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "3. Benchmark (hash vs brute force)",
+      "type": "shell",
+      "command": ".\\build.bat benchmark",
+      "group": "build",
       "problemMatcher": []
     },
     {
@@ -26,7 +27,7 @@
       "type": "shell",
       "command": "./test.bat",
       "args": ["${fileBasenameNoExtension}"],
-      "group": { "kind": "test", "isDefault": true },
+      "group": "test",
       "problemMatcher": ["$gcc"]
     }
   ]
