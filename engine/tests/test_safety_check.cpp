@@ -1,6 +1,7 @@
 #include <iostream>
 #include "safety_check.h"
 #include "tle_loader.h"
+#include "sgp4_wrapper.h"
 
 int main() {
     DynamicArray<Object> objects;
@@ -13,10 +14,11 @@ int main() {
         return 1;
     }
 
+    double startJulian = tleEpochJulian(objects[0]);
     DynamicArray<OrbitPredictor> predictors;
     for (int i = 0; i < objects.size(); i++) {
         OrbitPredictor p;
-        p.setup(objects[i]);
+        p.setup(objects[i], startJulian);
         predictors.pushBack(p);
     }
 

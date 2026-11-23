@@ -1,6 +1,7 @@
 #include <iostream>
 #include "avoidance.h"
 #include "tle_loader.h"
+#include "sgp4_wrapper.h"
 
 int main() {
     DynamicArray<Object> objects;
@@ -11,20 +12,21 @@ int main() {
         std::cout << "FAIL: sample catalog is loaded (run from the main Orbital-dodge folder)" << std::endl;
         return 1;
     }
+    double startJulian = tleEpochJulian(objects[0]);
     DynamicArray<OrbitPredictor> predictors;
     for (int i = 0; i < objects.size(); i++) {
         OrbitPredictor p;
-        p.setup(objects[i]);
+        p.setup(objects[i], startJulian);
         predictors.pushBack(p);
     }
 
-    // A RED event of PAKSAT-DEMO (index 0) and the debris (index 1) at t = 16842 s.
+    // A RED event of PAKSAT-DEMO (index 0) and the debris (index 1) at t = 13999.9 s.
     SearchData data;
     data.predictors = &predictors;
     data.satIndex = 0;
     data.partnerIndex = 1;
-    data.eventTime = 16842.0;
-    data.windowEnd = 21600.0;
+    data.eventTime = 13999.9;
+    data.windowEnd = 86400.0;
     data.stepSeconds = 30.0;
     data.cellSize = 300.0;
     data.missLimit = 10.0;
@@ -70,7 +72,7 @@ int main() {
     early.satIndex = 0;
     early.partnerIndex = 1;
     early.eventTime = 2631.0;
-    early.windowEnd = 21600.0;
+    early.windowEnd = 86400.0;
     early.stepSeconds = 30.0;
     early.cellSize = 300.0;
     early.missLimit = 10.0;

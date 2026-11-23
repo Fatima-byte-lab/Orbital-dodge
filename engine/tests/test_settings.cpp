@@ -12,7 +12,7 @@ s.cellSizeKm = 1;
 if (s.load("data/settings.txt")) std::cout << "PASS: file opened" << std::endl;
 else std::cout << "FAIL: f                                                                                  ile opened" << std::endl;
 
-if (s.windowHours == 6) std::cout << "PASS: window_hours" << std::endl;
+if (s.windowHours == 24) std::cout << "PASS: window_hours" << std::endl;
 else std::cout << "FAIL: window_hours" << std::endl;
 
 if (s.timeStepSeconds == 30) std::cout << "PASS: time_step_seconds" << std::endl;
