@@ -77,18 +77,37 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    // ---- Step 2: set up the orbit predictors ----
+       // ---- Step 2: set up the orbit predictors (real SGP4) ----
+    // The window starts at the newest TLE epoch in the catalog, so every
+    // object is predicted forward in time from its own epoch.
+    double startJulian = -1;
+    int newest = 0;
+    for (int i = 0; i < objects.size(); i++) {
+        double jd = tleEpochJulian(objects[i]);
+        if (jd > startJulian) {
+            startJulian = jd;
+            newest = i;
+        }
+    }
+    std::cout << "Step 2: the window starts at " << tleEpochText(objects[newest])
+              << " (the newest TLE epoch)." << std::endl;
+
     DynamicArray<OrbitPredictor> predictors;
+    int unusable = 0;
     for (int i = 0; i < objects.size(); i++) {
         OrbitPredictor p;
-        p.setup(objects[i]);
+        p.setup(objects[i], startJulian);
+        if (!p.isWorking()) {
+            unusable++;
+            log.write("Object " + objects[i].name + ": SGP4 cannot use this record");
+        }
         predictors.pushBack(p);
     }
-
-    double windowSeconds = settings.windowHours * 3600.0;
+        if (unusable > 0) {
+        std::cout << "         " << unusable << " object(s) cannot be used (see output/log.txt)." << std::endl;
+    }    double windowSeconds = settings.windowHours * 3600.0;
     double step = settings.timeStepSeconds;
     int steps = (int)(windowSeconds / step) + 1;
-
     // ---- Steps 2, 3 and 4: for every time step predict, screen, refine ----
     DynamicArray<Event> found;
     int candidateCount = 0;
