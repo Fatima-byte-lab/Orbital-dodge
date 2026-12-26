@@ -30,5 +30,5 @@
       "group": "test",
       "problemMatcher": ["$gcc"]
     }
-  
+  ]
 }
